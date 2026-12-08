@@ -107,10 +107,11 @@
         <li class="nav__item--drop">
           <button class="nav__link" type="button" aria-expanded="false" data-nav="programs">Обучение <svg class="icon"><use href="#i-chevron"/></svg></button>
           <ul class="nav__drop">
-            <li><a href="../programs.html"><b>Программы и классы</b><small>от детского сада до 11 класса</small></a></li>
-            <li><a href="../sad.html"><b>Детский сад</b><small>для детей от 1 года до 7 лет</small></a></li>
-            <li><a href="../programs.html#napravleniya"><b>Направления и кружки</b><small>языки, IT, творчество, спорт</small></a></li>
-            <li><a href="../camp.html"><b>Летний клуб</b><small>лето в сосновом лесу</small></a></li>
+            <li><a href="../programs.html"><span class="ico-circle"><svg class="icon"><use href="#i-cap"/></svg></span><span class="nav__drop-txt"><b>Программы и классы</b><small>от детского сада до 11 класса</small></span><svg class="icon nav__drop-arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="../sad.html"><span class="ico-circle ico-circle--sun"><svg class="icon"><use href="#i-baby"/></svg></span><span class="nav__drop-txt"><b>Детский сад</b><small>для детей от 1 года до 7 лет</small></span><svg class="icon nav__drop-arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="../programs.html#napravleniya"><span class="ico-circle ico-circle--terra"><svg class="icon"><use href="#i-palette"/></svg></span><span class="nav__drop-txt"><b>Направления и кружки</b><small>языки, IT, творчество, спорт</small></span><svg class="icon nav__drop-arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="../camp.html"><span class="ico-circle"><svg class="icon"><use href="#i-tent"/></svg></span><span class="nav__drop-txt"><b>Летний клуб</b><small>лето в сосновом лесу</small></span><svg class="icon nav__drop-arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li class="nav__drop-foot"><span>Не знаете, с чего начать?</span><button class="link-arrow" type="button" data-modal="excursion">Приходите на экскурсию</button></li>
           </ul>
         </li>
         <li><a class="nav__link" href="../schedule.html" data-nav="schedule">Условия</a></li>
@@ -196,18 +197,18 @@
   <div class="form__hp" aria-hidden="true"><label for="f142-site">Не заполняйте</label><input id="f142-site" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="form__row">
     <div class="field">
-      <label for="f142-name">Ваше имя <span class="req">*</span></label>
-      <input class="input" id="f142-name" name="name" autocomplete="name" required placeholder="Анна">
+      <label for="f142-name">Ваше имя</label>
+      <input class="input" id="f142-name" name="name" autocomplete="name" required>
       <span class="field__error" id="f142-name-err">Напишите, как к вам обращаться</span>
     </div>
     <div class="field">
-      <label for="f142-phone">Телефон <span class="req">*</span></label>
+      <label for="f142-phone">Телефон</label>
       <input class="input" id="f142-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" data-phone>
       <span class="field__error" id="f142-phone-err">Проверьте номер: нужно 10 цифр после +7</span>
     </div>
   </div>
   <div class="field">
-    <label for="f142-grade">Класс ребёнка</label>
+    <label for="f142-grade">Класс или группа <span class="opt">необязательно</span></label>
     <select class="input" id="f142-grade" name="grade">
       <option value="">Выберите</option>
       <optgroup label="Детский сад">
@@ -223,22 +224,43 @@
       <option>Пока не знаю</option>
     </select>
   </div>
-  <div class="field">
-    <label for="f142-comment">Комментарий</label>
-    <textarea class="input" id="f142-comment" name="comment" rows="3" placeholder="Например: удобное время для звонка или экскурсии"></textarea>
-  </div>
-  <label class="consent">
+  <fieldset class="field visit" data-visit>
+    <legend>Когда удобно прийти <span class="opt">необязательно</span></legend>
+    <div class="visit__row">
+      <div class="datepick" data-datepick>
+        <label class="visually-hidden" for="f142-date">Дата</label>
+        <input class="input" type="date" id="f142-date" name="visit_date">
+        <input type="hidden" name="visit_date_text" value="">
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Время">
+        <label><input type="radio" name="visit_time" value="Утро, 9–12"><span>Утро<small>9–12</small></span></label>
+        <label><input type="radio" name="visit_time" value="День, 12–15"><span>День<small>12–15</small></span></label>
+        <label><input type="radio" name="visit_time" value="Вечер, 15–18"><span>Вечер<small>15–18</small></span></label>
+      </div>
+    </div>
+    <p class="field__hint">По будням. Точное время согласуем по телефону.</p>
+  </fieldset>
+  <details class="more">
+    <summary>Добавить вопрос или комментарий</summary>
+    <div class="field">
+      <label for="f142-comment">Комментарий <span class="opt">необязательно</span></label>
+      <textarea class="input" id="f142-comment" name="comment" rows="3" placeholder="Вопросы, особенности ребёнка"></textarea>
+    </div>
+  </details>
+  <div class="field field--consent">
+    <label class="consent">
     <input type="checkbox" name="consent" required>
-    <span>Согласен на обработку персональных данных по <a href="../privacy.html" target="_blank">политике конфиденциальности</a></span>
+    <span class="consent__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span>Даю согласие на обработку персональных данных по <a href="../privacy.html" target="_blank">политике конфиденциальности<span class="visually-hidden"> (откроется в новой вкладке)</span></a></span></label>
     <span class="field__error" id="f142-consent-err">Без согласия мы не сможем принять заявку</span>
-  </label>
-  <button class="btn btn--accent btn--block" type="submit">Отправить заявку</button>
+  </div>
+  <button class="btn btn--accent btn--block" type="submit" data-submit-label>Отправить заявку</button>
   <p class="form__note">Перезвоним в течение рабочего дня</p>
   <p class="form__fail" role="alert" hidden>Не получилось отправить заявку. Попробуйте ещё раз или позвоните: <a href="tel:+74951984040">+7&nbsp;(495)&nbsp;198-40-40</a></p>
-  <div class="form__done" role="status" aria-live="polite">
+  <div class="form__done">
     <span class="ico-circle"><svg class="icon"><use href="#i-check"/></svg></span>
-    <h3 tabindex="-1">Заявка отправлена</h3>
-    <p>Спасибо! Мы позвоним вам в течение рабочего дня, чтобы договориться о встрече.</p>
+    <h3 tabindex="-1" aria-describedby="f142-done">Заявка отправлена</h3>
+    <p data-done-text id="f142-done">Спасибо! Мы позвоним вам в течение рабочего дня, чтобы договориться о встрече.</p>
+    <button class="btn btn--ghost form__close" type="button" data-close>Готово</button>
   </div>
 </form>
 
@@ -321,18 +343,18 @@
   <div class="form__hp" aria-hidden="true"><label for="f139-site">Не заполняйте</label><input id="f139-site" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="form__row">
     <div class="field">
-      <label for="f139-name">Ваше имя <span class="req">*</span></label>
-      <input class="input" id="f139-name" name="name" autocomplete="name" required placeholder="Анна">
+      <label for="f139-name">Ваше имя</label>
+      <input class="input" id="f139-name" name="name" autocomplete="name" required>
       <span class="field__error" id="f139-name-err">Напишите, как к вам обращаться</span>
     </div>
     <div class="field">
-      <label for="f139-phone">Телефон <span class="req">*</span></label>
+      <label for="f139-phone">Телефон</label>
       <input class="input" id="f139-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" data-phone>
       <span class="field__error" id="f139-phone-err">Проверьте номер: нужно 10 цифр после +7</span>
     </div>
   </div>
   <div class="field">
-    <label for="f139-grade">Класс ребёнка</label>
+    <label for="f139-grade">Класс или группа <span class="opt">необязательно</span></label>
     <select class="input" id="f139-grade" name="grade">
       <option value="">Выберите</option>
       <optgroup label="Детский сад">
@@ -348,22 +370,43 @@
       <option>Пока не знаю</option>
     </select>
   </div>
-  <div class="field">
-    <label for="f139-comment">Комментарий</label>
-    <textarea class="input" id="f139-comment" name="comment" rows="3" placeholder="Например: удобное время для звонка или экскурсии"></textarea>
-  </div>
-  <label class="consent">
+  <fieldset class="field visit" data-visit>
+    <legend>Когда удобно прийти <span class="opt">необязательно</span></legend>
+    <div class="visit__row">
+      <div class="datepick" data-datepick>
+        <label class="visually-hidden" for="f139-date">Дата</label>
+        <input class="input" type="date" id="f139-date" name="visit_date">
+        <input type="hidden" name="visit_date_text" value="">
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Время">
+        <label><input type="radio" name="visit_time" value="Утро, 9–12"><span>Утро<small>9–12</small></span></label>
+        <label><input type="radio" name="visit_time" value="День, 12–15"><span>День<small>12–15</small></span></label>
+        <label><input type="radio" name="visit_time" value="Вечер, 15–18"><span>Вечер<small>15–18</small></span></label>
+      </div>
+    </div>
+    <p class="field__hint">По будням. Точное время согласуем по телефону.</p>
+  </fieldset>
+  <details class="more">
+    <summary>Добавить вопрос или комментарий</summary>
+    <div class="field">
+      <label for="f139-comment">Комментарий <span class="opt">необязательно</span></label>
+      <textarea class="input" id="f139-comment" name="comment" rows="3" placeholder="Вопросы, особенности ребёнка"></textarea>
+    </div>
+  </details>
+  <div class="field field--consent">
+    <label class="consent">
     <input type="checkbox" name="consent" required>
-    <span>Согласен на обработку персональных данных по <a href="../privacy.html" target="_blank">политике конфиденциальности</a></span>
+    <span class="consent__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span>Даю согласие на обработку персональных данных по <a href="../privacy.html" target="_blank">политике конфиденциальности<span class="visually-hidden"> (откроется в новой вкладке)</span></a></span></label>
     <span class="field__error" id="f139-consent-err">Без согласия мы не сможем принять заявку</span>
-  </label>
-  <button class="btn btn--accent btn--block" type="submit">Отправить заявку</button>
+  </div>
+  <button class="btn btn--accent btn--block" type="submit" data-submit-label>Отправить заявку</button>
   <p class="form__note">Перезвоним в течение рабочего дня</p>
   <p class="form__fail" role="alert" hidden>Не получилось отправить заявку. Попробуйте ещё раз или позвоните: <a href="tel:+74951984040">+7&nbsp;(495)&nbsp;198-40-40</a></p>
-  <div class="form__done" role="status" aria-live="polite">
+  <div class="form__done">
     <span class="ico-circle"><svg class="icon"><use href="#i-check"/></svg></span>
-    <h3 tabindex="-1">Заявка отправлена</h3>
-    <p>Спасибо! Мы позвоним вам в течение рабочего дня, чтобы договориться о встрече.</p>
+    <h3 tabindex="-1" aria-describedby="f139-done">Заявка отправлена</h3>
+    <p data-done-text id="f139-done">Спасибо! Мы позвоним вам в течение рабочего дня, чтобы договориться о встрече.</p>
+    <button class="btn btn--ghost form__close" type="button" data-close>Готово</button>
   </div>
 </form>
 
